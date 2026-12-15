@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Вход — ИС ОДУ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/login">Вход</a>
+      <a href="/register">Регистрация токена</a>
+      <a href="/portal">Портал</a>
+      <a href="/admin">Администрирование</a>
+    </nav>
+    <h1>Вход в ИС ОДУ (FIDO2)</h1>
+    <form id="login-form">
+      <div class="field">
+        <label for="username">Имя пользователя</label>
+        <input id="username" name="username" autocomplete="username" required>
+      </div>
+      <button id="btn-login" type="submit">Войти по токену</button>
+    </form>
+    <div id="status" class="status">Ожидание входа</div>
+  </div>
+  <script src="/static/webauthn.js"></script>
+  <script src="/static/login.js"></script>
+</body>
+</html>

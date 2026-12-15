@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Лабораторная страница — Имитация фишинга</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="box">
+    <div class="banner">ЛАБОРАТОРНАЯ СТРАНИЦА</div>
+    <p>
+      Статический стенд проверки устойчивости WebAuthn/FIDO2 к фишинговому домену
+      <code>auth.rsk-phish.test</code>. Сетевые запросы со страницы не отправляются.
+    </p>
+    <div class="actions">
+      <button id="btn-phish-rpid" type="button">
+        (а) Запросить утверждение с rpId = auth.rsk.test
+      </button>
+      <button id="btn-phish-own" type="button">
+        (б) Запросить утверждение с rpId = auth.rsk-phish.test
+      </button>
+    </div>
+    <h3>Результат (а): rpId = auth.rsk.test</h3>
+    <pre id="result-a">Ожидание запуска...</pre>
+    <h3>Результат (б): rpId = auth.rsk-phish.test</h3>
+    <pre id="result-b">Ожидание запуска...</pre>
+    <h3>Журнал вызовов</h3>
+    <pre id="log"></pre>
+  </div>
+  <script src="/phish.js"></script>
+</body>
+</html>

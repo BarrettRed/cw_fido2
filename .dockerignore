@@ -1,0 +1,7 @@
+*
+!app/
+!app/**
+!alembic.ini
+!requirements.lock
+**/__pycache__/
+**/*.pyc

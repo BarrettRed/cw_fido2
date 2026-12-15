@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Регистрация токена — ИС ОДУ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/login">Вход</a>
+      <a href="/register">Регистрация токена</a>
+      <a href="/portal">Портал</a>
+      <a href="/admin">Администрирование</a>
+    </nav>
+    <h1>Регистрация аппаратного токена</h1>
+    <form id="register-form">
+      <div class="field">
+        <label for="invite-code">Одноразовый код приглашения</label>
+        <input id="invite-code" name="invite_code" required>
+      </div>
+      <div class="field">
+        <label for="label">Метка токена</label>
+        <input id="label" name="label" placeholder="Основной токен">
+      </div>
+      <button id="btn-register" type="submit">Зарегистрировать токен</button>
+    </form>
+    <div id="status" class="status">Введите код приглашения</div>
+  </div>
+  <script src="/static/webauthn.js"></script>
+  <script src="/static/register.js"></script>
+</body>
+</html>

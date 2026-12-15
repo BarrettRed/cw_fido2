@@ -1,0 +1,97 @@
+name: cw-fido2
+
+x-app-env: &app-env
+  RP_ID: auth.rsk.test
+  RP_NAME: "ИС ОДУ"
+  ALLOWED_ORIGINS: https://auth.rsk.test
+  CHALLENGE_BYTES: "32"
+  CHALLENGE_TTL_S: "120"
+  WEBAUTHN_TIMEOUT_MS: "60000"
+  SESSION_IDLE_S: "900"
+  SESSION_ABS_S: "43200"
+  STEPUP_TTL_S: "300"
+  ALLOWED_ALGS: "-7,-8"
+  ATTESTATION_MODE: ${ATTESTATION_MODE:-strict}
+  LAB_MODE_ACK: ${LAB_MODE_ACK:-}
+  INVITE_TTL_S: "600"
+  MAX_CREDENTIALS_PER_USER: "4"
+  BREAKGLASS_APPROVALS: "2"
+  BREAKGLASS_WINDOW_S: "900"
+  BREAKGLASS_PENDING_TTL_S: "900"
+  RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-10}
+  RATE_LIMIT_IP_PER_MIN: ${RATE_LIMIT_IP_PER_MIN:-10}
+  COMPARE_MODE_ENABLED: "false"
+  DB_URL: postgresql+psycopg://fido2:fido2@db:5432/fido2
+  AUDIT_JSONL_PATH: /srv/artifacts/audit.jsonl
+  AUDIT_STDOUT: ${AUDIT_STDOUT:-true}
+  AUDIT_ANCHOR_PATH: /srv/artifacts/audit_head.json
+  AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:-}
+  TIMINGS_PATH: /srv/artifacts/server_timings.csv
+  SERVER_SECRET: ${SERVER_SECRET:-}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fido2
+      POSTGRES_PASSWORD: fido2
+      POSTGRES_DB: fido2
+    ports:
+      - "127.0.0.1:55432:5432"   # for unit tests and seed only; loopback only
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fido2 -d fido2"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    image: cw-fido2/app:0.1.0
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/srv/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz').status==200 else 1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./app/static/phish-lab:/srv/phish-lab:ro
+      - ./artifacts/nginx:/var/log/nginx
+
+  # Comparison module (TC-14). Never part of the default profile.
+  app-compare:
+    profiles: ["compare"]
+    image: cw-fido2/app:0.1.0
+    environment:
+      <<: *app-env
+      COMPARE_MODE_ENABLED: "true"
+      DB_URL: postgresql+psycopg://fido2:fido2@db:5432/fido2_compare
+      AUDIT_JSONL_PATH: /srv/artifacts/audit_compare.jsonl
+      AUDIT_ANCHOR_PATH: /srv/artifacts/audit_head_compare.json
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ./artifacts:/srv/artifacts
+
+volumes:
+  pgdata:

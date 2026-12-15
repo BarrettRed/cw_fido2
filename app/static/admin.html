@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Администрирование — ИС ОДУ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/login">Вход</a>
+      <a href="/register">Регистрация токена</a>
+      <a href="/portal">Портал</a>
+      <a href="/admin">Администрирование</a>
+    </nav>
+    <h1>Консоль администратора</h1>
+    <div class="row">
+      <button id="btn-stepup" type="button">Подтвердить Step-up</button>
+      <button id="btn-load-users" type="button" class="secondary">Обновить список пользователей</button>
+      <button id="btn-verify-audit" type="button" class="secondary">Проверить хеш-цепочку</button>
+      <button id="btn-breakglass" type="button" class="danger">Аварийный доступ (issue)</button>
+    </div>
+    <div id="status" class="status">Готово</div>
+
+    <div class="card">
+      <h2>Создать пользователя</h2>
+      <form id="create-user-form">
+        <div class="field">
+          <label for="new-username">Username</label>
+          <input id="new-username" required>
+        </div>
+        <div class="field">
+          <label for="new-role">Роль</label>
+          <select id="new-role">
+            <option value="dispatcher">dispatcher</option>
+            <option value="engineer">engineer</option>
+            <option value="contractor">contractor</option>
+            <option value="admin">admin</option>
+            <option value="breakglass">breakglass</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="new-valid-until">Срок действия (ISO UTC, необязательно)</label>
+          <input id="new-valid-until" placeholder="2027-01-01T00:00:00Z">
+        </div>
+        <button type="submit">Создать</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Белый список AAGUID</h2>
+      <form id="aaguid-form">
+        <div class="field"><label for="aaguid-val">AAGUID</label><input id="aaguid-val" required></div>
+        <div class="field"><label for="aaguid-vendor">Вендор</label><input id="aaguid-vendor"></div>
+        <div class="field"><label for="aaguid-model">Модель</label><input id="aaguid-model"></div>
+        <button type="submit">Добавить / обновить AAGUID</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Пользователи и ключи</h2>
+      <div id="users-table">Нажмите «Обновить список пользователей»</div>
+    </div>
+
+    <div class="card">
+      <h2>Журнал аудита</h2>
+      <div class="row">
+        <input id="audit-filter" placeholder="Фильтр по событию (например auth.fail.origin)">
+        <button id="btn-load-audit" type="button" class="secondary">Загрузить журнал</button>
+      </div>
+      <div id="audit-table"></div>
+    </div>
+  </div>
+  <script src="/static/webauthn.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

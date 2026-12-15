@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Портал — ИС ОДУ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <a href="/login">Вход</a>
+      <a href="/register">Регистрация токена</a>
+      <a href="/portal">Портал</a>
+      <a href="/admin">Администрирование</a>
+    </nav>
+    <h1>Портал ИС ОДУ</h1>
+    <div class="card">
+      <div id="user-info" class="status">Загрузка сессии...</div>
+      <div class="row">
+        <button id="btn-stepup" type="button">Повторное подтверждение (Step-up)</button>
+        <button id="btn-refresh" type="button" class="secondary">Обновить</button>
+        <button id="btn-logout" type="button" class="danger">Выйти</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Оперативное распоряжение (критическая операция)</h2>
+      <form id="order-form">
+        <div class="field">
+          <label for="order-text">Текст распоряжения</label>
+          <input id="order-text" name="order" placeholder="Переключение ВЛ-110 кВ" required>
+        </div>
+        <button id="btn-order" type="submit">Выпустить распоряжение</button>
+      </form>
+    </div>
+    <div id="status" class="status">Готово</div>
+  </div>
+  <script src="/static/webauthn.js"></script>
+  <script src="/static/portal.js"></script>
+</body>
+</html>

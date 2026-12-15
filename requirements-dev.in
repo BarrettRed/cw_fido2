@@ -1,0 +1,7 @@
+-r requirements.in
+pytest>=8.3
+pytest-asyncio>=0.26
+playwright>=1.52
+ruff>=0.11
+mypy>=1.15
+numpy>=2.2

@@ -1,0 +1,11 @@
+# Runtime dependencies of the prototype (exact versions are pinned in requirements.lock)
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pydantic>=2.10
+SQLAlchemy>=2.0,<2.1
+alembic>=1.15
+psycopg[binary]>=3.2
+webauthn==2.8.0
+cryptography>=44
+cbor2>=5.6
+httpx>=0.28
