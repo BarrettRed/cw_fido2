@@ -1,0 +1,19 @@
+{
+  "tc": "TC-08",
+  "result": "PASS",
+  "started": "2026-12-10T12:57:09.504703Z",
+  "finished": "2026-12-10T12:57:11.698169Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    400,
+    201,
+    401
+  ],
+  "audit_events": [
+    "reg.reject.be",
+    "reg.success",
+    "auth.fail.be"
+  ],
+  "notes": "Rejected BE=1 during registration (reg.reject.be) and authentication (auth.fail.be, high)"
+}

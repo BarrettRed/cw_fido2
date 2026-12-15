@@ -1,0 +1,20 @@
+{
+  "tc": "TC-10",
+  "result": "PASS",
+  "started": "2026-12-10T12:58:46.358013Z",
+  "finished": "2026-12-10T12:58:46.651820Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    200,
+    204,
+    401,
+    401
+  ],
+  "audit_events": [
+    "token.revoke",
+    "session.revoked",
+    "auth.fail.credential"
+  ],
+  "notes": "эмулятор Chromium: m4 revocation-to-401 latency = 8.49 ms (< 60000 ms)"
+}

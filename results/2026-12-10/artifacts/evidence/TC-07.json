@@ -1,0 +1,19 @@
+{
+  "tc": "TC-07",
+  "result": "PASS",
+  "started": "2026-12-10T12:57:05.121429Z",
+  "finished": "2026-12-10T12:57:07.316194Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    400,
+    400,
+    400
+  ],
+  "audit_events": [
+    "reg.reject.aaguid",
+    "reg.reject.attestation",
+    "reg.reject.attestation"
+  ],
+  "notes": "Strict mode rejected unknown AAGUID (reg.reject.aaguid), untrusted CA root and none attestation (reg.reject.attestation)"
+}

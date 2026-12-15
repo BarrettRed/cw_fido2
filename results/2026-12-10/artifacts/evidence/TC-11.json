@@ -1,0 +1,40 @@
+{
+  "tc": "TC-11",
+  "result": "PASS",
+  "started": "2026-12-10T12:57:18.330484Z",
+  "finished": "2026-12-10T12:57:21.072482Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    200,
+    401,
+    401,
+    204,
+    200,
+    200,
+    200,
+    200
+  ],
+  "audit_events": [
+    "reg.success",
+    "auth.success",
+    "session.created",
+    "stepup.success",
+    "reg.success",
+    "auth.success",
+    "session.created",
+    "auth.fail.counter",
+    "auth.fail.credential",
+    "token.clear_suspect",
+    "auth.success",
+    "session.created",
+    "reg.success",
+    "auth.success",
+    "session.created",
+    "auth.success",
+    "session.created",
+    "auth.success",
+    "session.created"
+  ],
+  "notes": "Counter regression (5->3) marked suspect=True, blocked 6 until clear-suspect, allowed 7; zero-counter 0->0 passed 3/3"
+}

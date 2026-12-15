@@ -1,0 +1,44 @@
+{
+  "warmup_s": 30.0,
+  "duration_s": 600.13,
+  "target_rps": 5.0,
+  "attempts": 3091,
+  "successes": 3091,
+  "failures_count": 0,
+  "achieved_rps": 5.151,
+  "success_rate": 1.0,
+  "m1_samples": 3091,
+  "m1_p50_ms": 51.04,
+  "m1_p95_ms": 70.5,
+  "m1_p99_ms": 95.54,
+  "m3_e2e_p50_ms": 72.71,
+  "m3_e2e_p95_ms": 99.48,
+  "m3_e2e_p99_ms": 123.06,
+  "containers": {
+    "fido2-kii-auth-app-1": {
+      "cpu_avg_pct": 11.74,
+      "cpu_max_pct": 28.48,
+      "mem_avg_mib": 72.65,
+      "mem_max_mib": 82.3
+    },
+    "fido2-kii-auth-db-1": {
+      "cpu_avg_pct": 3.66,
+      "cpu_max_pct": 7.16,
+      "mem_avg_mib": 55.67,
+      "mem_max_mib": 58.09
+    },
+    "fido2-kii-auth-nginx-1": {
+      "cpu_avg_pct": 0.46,
+      "cpu_max_pct": 0.54,
+      "mem_avg_mib": 17.23,
+      "mem_max_mib": 18.79
+    }
+  },
+  "audit_verify": {
+    "ok": true,
+    "checked": 6601,
+    "first_bad_id": null,
+    "reason": null,
+    "anchor_ok": true
+  }
+}

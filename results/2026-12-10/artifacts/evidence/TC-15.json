@@ -1,0 +1,16 @@
+{
+  "tc": "TC-15",
+  "result": "PASS",
+  "started": "2026-12-10T12:59:20.943867Z",
+  "finished": "2026-12-10T13:09:53.399951Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    200
+  ],
+  "audit_events": [
+    "auth.success",
+    "session.created"
+  ],
+  "notes": "attempts=3091, successes=3091, achieved_rps=5.151/s, success_rate=100.000%, m1_p95=70.50ms, m3_e2e_p95=99.48ms, audit_checked=6601 (ok=True)"
+}

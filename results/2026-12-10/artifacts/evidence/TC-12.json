@@ -1,0 +1,25 @@
+{
+  "tc": "TC-12",
+  "result": "PASS",
+  "started": "2026-12-10T12:57:23.290506Z",
+  "finished": "2026-12-10T12:57:24.281944Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "audit_events": [
+    "audit.verify"
+  ],
+  "notes": "Verified all 5 subcases: (a) row 25 hash tamper, (b) row 30 gap, (c) tail truncation (-3 rows), (d) full chain recomputation -> anchor_mismatch, (e) anchor forgery -> anchor_forged; restored to ok=True, anchor_ok=True after each"
+}

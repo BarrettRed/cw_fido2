@@ -1,0 +1,23 @@
+{
+  "tc": "TC-01",
+  "result": "PASS",
+  "started": "2026-12-10T12:58:44.943532Z",
+  "finished": "2026-12-10T12:58:45.599715Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    201,
+    201,
+    201,
+    201,
+    201
+  ],
+  "audit_events": [
+    "user.create",
+    "invite.create",
+    "invite.create",
+    "reg.success",
+    "reg.success"
+  ],
+  "notes": "эмулятор Chromium Virtual Authenticator (AAGUID=01020304-0506-0708-0102-030405060708, fmt=packed); registered 2 tokens with backup_eligible=false"
+}

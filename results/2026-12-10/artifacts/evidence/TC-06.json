@@ -1,0 +1,20 @@
+{
+  "tc": "TC-06",
+  "result": "PASS",
+  "started": "2026-12-10T12:57:02.824312Z",
+  "finished": "2026-12-10T12:57:02.958403Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    201,
+    401,
+    200
+  ],
+  "audit_events": [
+    "reg.success",
+    "auth.fail.challenge",
+    "auth.success",
+    "session.created"
+  ],
+  "notes": "Challenge rejected at +121s (401, auth.fail.challenge) and accepted at +119s (200, auth.success)"
+}

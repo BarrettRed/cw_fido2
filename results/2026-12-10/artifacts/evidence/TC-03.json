@@ -1,0 +1,13 @@
+{
+  "tc": "TC-03",
+  "result": "PASS",
+  "started": "2026-12-10T12:58:45.850437Z",
+  "finished": "2026-12-10T12:58:46.354779Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    200
+  ],
+  "audit_events": [],
+  "notes": "эмулятор Chromium on https://auth.rsk-phish.test: к /api/* запросов нет; браузер выполнил служебный GET /.well-known/webauthn (404, count=1), после чего вернул SecurityError; (б) NotSupportedError"
+}

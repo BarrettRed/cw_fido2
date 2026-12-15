@@ -1,0 +1,17 @@
+{
+  "tc": "TC-02",
+  "result": "PASS",
+  "started": "2026-12-10T12:58:45.644343Z",
+  "finished": "2026-12-10T12:58:45.848361Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    200,
+    200
+  ],
+  "audit_events": [
+    "auth.success",
+    "session.created"
+  ],
+  "notes": "эмулятор Chromium: login via https://auth.rsk.test/login, __Host-sid HttpOnly/Secure/SameSite=Strict, /api/me role=dispatcher"
+}

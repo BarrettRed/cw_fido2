@@ -1,0 +1,17 @@
+{
+  "tc": "TC-04",
+  "result": "PASS",
+  "started": "2026-12-10T12:56:58.134329Z",
+  "finished": "2026-12-10T12:56:58.283738Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    201,
+    401
+  ],
+  "audit_events": [
+    "reg.success",
+    "auth.fail.origin"
+  ],
+  "notes": "Valid rpIdHash with foreign origin https://auth.rsk-phish.test rejected with 401 and auth.fail.origin (high)"
+}

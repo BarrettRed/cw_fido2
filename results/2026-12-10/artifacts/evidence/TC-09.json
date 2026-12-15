@@ -1,0 +1,19 @@
+{
+  "tc": "TC-09",
+  "result": "PASS",
+  "started": "2026-12-10T12:57:13.895916Z",
+  "finished": "2026-12-10T12:57:16.090086Z",
+  "commit": "release-1.0",
+  "run_id": "20261210-final",
+  "http_statuses": [
+    201,
+    401,
+    400
+  ],
+  "audit_events": [
+    "reg.success",
+    "auth.fail.uv",
+    "reg.reject.uv"
+  ],
+  "notes": "Rejected UV=0 during authentication (auth.fail.uv) and registration (reg.reject.uv)"
+}
